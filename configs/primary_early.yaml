@@ -1,0 +1,40 @@
+data:
+  data_dir: dataset/
+
+model:
+  video_encoder_type: conv_stats
+  video_conv_kernel: 3
+  video_conv_layers: 1
+  video_metadata_enabled: true
+  video_metadata_dim: 8
+  fusion_type: early
+
+train:
+  batch_size: 12
+  max_epochs: 50
+  lr: 1.0e-4
+  weight_decay: 1.0e-3
+  patience: 10
+  min_delta: 1.0e-4
+  grad_clip_norm: 1.0
+  early_loss:
+    enabled: true
+    alpha: 0.5
+    prefix_ratios: [0.1, 0.25, 0.5]
+  step_loss:
+    enabled: false
+  selection_metric: val_f1_latency
+  seeds: [42, 123, 456]
+  min_success_seeds: 2
+
+runtime:
+  device: cuda
+  num_workers: 8
+  pin_memory: true
+  amp_enabled: true
+  tf32_enabled: true
+  cudnn_benchmark: true
+  early_eval_enabled: true
+  early_policy:
+    mode: argmax_depressed
+  output_dir: outputs/

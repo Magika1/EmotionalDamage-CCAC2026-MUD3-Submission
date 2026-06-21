@@ -1,0 +1,38 @@
+data:
+  data_dir: dataset/
+
+model:
+  model_type: transformer
+  user_encoder_type: mamba
+  user_d_state: 32
+  user_d_conv: 4
+  user_expand: 4
+
+train:
+  batch_size: 8
+  max_epochs: 20
+  lr: 1.0e-5
+  weight_decay: 0.0
+  patience: 5
+  min_delta: 1.0e-4
+  grad_clip_norm: 1.0
+  seeds: [42, 123, 456]
+  min_success_seeds: 3
+  selection_metric: val_f1
+  early_loss:
+    enabled: true
+    alpha: 0.75
+    prefix_ratios: [0.1, 0.25, 0.5]
+
+runtime:
+  device: cuda
+  num_workers: 4
+  pin_memory: true
+  amp_enabled: false
+  tf32_enabled: true
+  cudnn_benchmark: true
+  early_eval_enabled: true
+  early_policy:
+    mode: prob_threshold
+    threshold: 0.5
+  output_dir: outputs/

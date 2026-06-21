@@ -1,0 +1,33 @@
+[project]
+name = "mud3"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.4",
+    "pandas>=3.0.2",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "torch==2.6.0",
+    "tqdm>=4.67.3",
+]
+
+[project.optional-dependencies]
+mamba = [
+    "mamba-ssm>=2.3.1",
+]
+
+[tool.uv]
+index-url = "https://pypi.org/simple"
+find-links = ["https://download.pytorch.org/whl/cu124"]
+no-index = false
+no-binary-package = ["mamba-ssm"]
+no-build-isolation-package = ["mamba-ssm"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pyyaml>=6.0.3",
+]
